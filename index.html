@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ольга Викторовна Реутова — учитель математики</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- ПЕРЕМЕННЫЕ ---------- */
+    :root {
+      --bg: #ecebe6;
+      --paper: #faf9f5;
+      --ink: #1f2328;
+      --muted: #6c6a63;
+      --line: #d4d1c9;
+      --accent: #2f4858;
+      --accent-2: #b06a3b;
+      --radius: 4px;
+      --shadow: 0 1px 0 rgba(0,0,0,0.03), 0 14px 30px rgba(31,35,40,0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #eef4f8; 
+      background-image: url('background.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-feature-settings: "tnum";
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- ВЕРХНЯЯ ПАНЕЛЬ ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 249, 245, 0.85);
+      backdrop-filter: blur(8px); 
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+    }
+
+    .brand {
+      font-family: 'Spectral', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+
+    .links a:hover { color: var(--ink); }
+    .links a:hover::after { width: 100%; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 90px 40px 80px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+    }
+
+    .hero-photo {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: 0 0 0 1px var(--line), 0 0 0 10px rgba(250, 249, 245, 0.8), var(--shadow);
+      margin: 0 auto;
+    }
+
+    .photo-caption {
+      display: block;
+      text-align: right;
+      margin-top: 18px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent-2);
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Spectral', serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+
+    .lead {
+      font-size: 1.03rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 36ch;
+    }
+
+    .signature {
+      font-family: 'Spectral', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-left: 2px solid var(--accent-2);
+      padding-left: 16px;
+      max-width: 34ch;
+      line-height: 1.5;
+    }
+
+    /* ---------- СЕКЦИИ ---------- */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    .section.alt {
+      background: rgba(250, 249, 245, 0.75);
+      backdrop-filter: blur(4px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      max-width: 100%;
+    }
+    
+    .section.alt > * {
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 42px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--accent-2);
+      letter-spacing: 0.1em;
+    }
+
+    .section-head h2 {
+      font-family: 'Spectral', serif;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- АНКЕТА ---------- */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line);
+      background: rgba(250, 249, 245, 0.75);
+      backdrop-filter: blur(4px);
+      padding: 0 30px;
+      border-radius: var(--radius);
+    }
+
+    .profile-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile-item:nth-child(odd) { padding-right: 40px; }
+    .profile-item:nth-child(even) { padding-left: 40px; border-left: 1px solid var(--line); }
+
+    .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .value {
+      font-family: 'Spectral', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .value.mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-2);
+      font-weight: 500;
+    }
+
+    /* ---------- О СЕБЕ ---------- */
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-text {
+      display: grid;
+      gap: 20px;
+    }
+
+    .about-text p {
+      font-size: 1.02rem;
+      color: #34373c;
+      line-height: 1.85;
+    }
+
+    .about-epigraph {
+      border-left: 2px solid var(--accent-2);
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .formula {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .epigraph-note {
+      font-family: 'Spectral', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ---------- ПРИНЦИПЫ ---------- */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .principle {
+      background: rgba(250, 249, 245, 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .principle:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .principle-icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.8rem;
+      color: var(--accent-2);
+      display: block;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .principle h3 {
+      font-family: 'Spectral', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .principle p {
+      font-size: 0.94rem;
+      color: #4a4d52;
+      line-height: 1.7;
+    }
+
+    /* ---------- ФУТЕР ---------- */
+    .footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-contacts {
+      font-family: 'Spectral', serif;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+
+    /* ---------- МЯГКОЕ ПОЯВЛЕНИЕ ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- АДАПТИВНОСТЬ ---------- */
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-photo-wrap { max-width: 300px; margin: 0 auto; }
+      .topbar { padding: 14px 20px; }
+      .links a { margin-left: 18px; }
+      .section { padding: 60px 20px; }
+      .section.alt > * { padding-left: 20px; padding-right: 20px; }
+      .profile-grid { 
+        grid-template-columns: 1fr; 
+        padding: 0 20px;
+      }
+      .profile-item:nth-child(odd) { padding-right: 0; }
+      .profile-item:nth-child(even) { padding-left: 0; border-left: none; }
+      .about-wrap { grid-template-columns: 1fr; gap: 32px; }
+      .principles { grid-template-columns: 1fr; }
+      .footer { padding: 30px 20px; }
+      
+      .hero-text {
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+  <nav class="topbar">
+    <span class="brand">О.В. Реутова</span>
+    <div class="links">
+      <a href="#profile">Анкета</a>
+      <a href="#about">О себе</a>
+      <a href="#principles">Принципы</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-photo-wrap">
+        <img src="photo.jpeg" alt="Фото учителя" class="hero-photo">
+        <span class="photo-caption">Курск · 2026</span>
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">Учитель математики</p>
+        <h1>Реутова Ольга<br>Викторовна</h1>
+        <p class="lead">
+          Гимназия №63 «Академия Успеха» г. Курска
+        </p>
+        <p class="signature">«Математика — это искусство давать одно и то же имя разным вещам»</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- АНКЕТА -->
+  <section class="section" id="profile">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Анкета</h2>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-item">
+        <span class="label">Место работы</span>
+        <span class="value">Гимназия №63 «Академия Успеха» г. Курска</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Город</span>
+        <span class="value">Курск</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Дата рождения</span>
+        <span class="value mono">08.12.1994</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Образование</span>
+        <span class="value">Высшее</span>
+        <span class="value">Специальность по диплому: учитель математики</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Стаж</span>
+        <span class="value mono"><span id="experience">9</span> лет</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Предметы</span>
+        <span class="value">Математика</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- О СЕБЕ -->
+  <section class="section alt" id="about">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>О себе</h2>
+    </div>
+    <div class="about-wrap">
+      <div class="about-text">
+        <p>
+          Я учитель математики и убеждена, что каждый ученик способен полюбить этот предмет, 
+          если найти к нему свой ключ. Моя задача — не просто научить решать уравнения, 
+          а показать, что математика окружает нас повсюду: от архитектуры до музыки.
+        </p>
+        <p>
+          На своих уроках я стараюсь создать атмосферу сотрудничества и открытия. 
+          Мы вместе ищем нестандартные решения, учимся не бояться ошибок и превращаем 
+          их в точки роста. Использую современные образовательные технологии, чтобы 
+          сделать сложные темы понятными и увлекательными для каждого.
+        </p>
+      </div>
+      <aside class="about-epigraph">
+        <span class="formula">P(A) = m/n</span>
+        <span class="epigraph-note">Теория вероятностей —<br>математика случая и уверенности</span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ПРИНЦИПЫ -->
+  <section class="section" id="principles">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Принципы</h2>
+    </div>
+    <div class="principles">
+      
+      <article class="principle">
+        <span class="principle-icon">∑</span>
+        <h3>Видеть целое</h3>
+        <p>За каждой формулой — живая идея. Помогаю ученикам видеть связи между темами и находить красоту в математических структурах.</p>
+      </article>
+
+      <article class="principle">
+        <span class="principle-icon">≠</span>
+        <h3>Не бояться ошибок</h3>
+        <p>Ошибка — это не провал, а гипотеза. Учу детей исследовать, проверять и делать выводы, превращая неудачи в шаги к пониманию.</p>
+      </article>
+
+      <article class="principle">
+        <span class="principle-icon">∴</span>
+        <h3>Мыслить самостоятельно</h3>
+        <p>Не даю готовых ответов. Создаю ситуации выбора и поиска, чтобы каждый ученик мог построить свой путь к решению.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 · Реутова Ольга Викторовна</span>
+    <span class="footer-contacts">Гимназия №63 «Академия Успеха» г. Курска</span>
+  </footer>
+
+  <script>
+    // 1. Мягкое появление секций при скролле
+    const revealEls = document.querySelectorAll('.section, .principle, .hero-text, .hero-photo-wrap');
+    revealEls.forEach(el => el.classList.add('reveal'));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // 2. Автоматический подсчёт стажа (год начала работы 2017)
+    const START_YEAR = 2017;
+    const expEl = document.getElementById('experience');
+    if (expEl) {
+      expEl.textContent = new Date().getFullYear() - START_YEAR;
+    }
+
+    // 3. Плавный переход по якорям
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
